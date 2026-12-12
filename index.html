@@ -62,6 +62,11 @@
       const [isDark, setIsDark] = useState(false);
       const [isConnected, setIsConnected] = useState(false);
       const [isLiked, setIsLiked] = useState(false);
+      const [likeCount, setLikeCount] = useState(0);
+      const toggleLike = () => {
+        setIsLiked(!isLiked);
+        setLikeCount(isLiked ? likeCount - 1 : likeCount + 1);
+      };
 
       // Toggle theme function
       const toggleTheme = () => setIsDark(!isDark);
@@ -129,14 +134,14 @@
 
               {/* Like Button */}
               <button
-                onClick={() => setIsLiked(!isLiked)}
+                onClick={toggleLike}
                 className={`flex-1 py-3 rounded-xl font-semibold transition-all duration-400 hover:scale-105 active:scale-95 
                   ${isLiked
                     ? 'bg-pink-500 text-white shadow-lg shadow-pink-500/30'
                     : 'bg-white/50 text-pink-600 hover:bg-pink-700'
                   }`}
               >
-                {isLiked ? '❤️ Liked' : '🩷 Like'}
+                {isLiked ? '❤️ Liked' : '🩷 Like'} ({likeCount})
               </button>
 
               {/* Connect Button */}
