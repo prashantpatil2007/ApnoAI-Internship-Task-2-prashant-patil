@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card — prashant patil</title>
+
+  <!-- React 18 CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <!-- Babel (lets us write JSX directly in HTML) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      transition: background 0.3s ease;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-dark {
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // ============================================
+    // PROFILE CARD COMPONENT
+    // ============================================
+    // This is a "component" — a reusable block of UI.
+    // It takes "props" (properties) as input and renders output.
+    // Props are like parameters to a function.
+
+    function ProfileCard({ name, role, bio, skills, avatar, github, linkedin, codechef }) {
+      // STATE: Data that can change
+      // useState gives us a value (isDark) and a function to update it (setIsDark)
+      const [isDark, setIsDark] = useState(false);
+      const [isConnected, setIsConnected] = useState(false);
+      const [isLiked, setIsLiked] = useState(false);
+
+      // Toggle theme function
+      const toggleTheme = () => setIsDark(!isDark);
+
+      // Toggle connect button
+      const toggleConnect = () => setIsConnected(!isConnected);
+
+      return (
+        <div className={`${isDark ? 'bg-gray-900' : 'bg-gradient-to-br from-orange-400 via-pink-400 to-blue-400'}
+         min-h-screen w-full flex items-center justify-center p-4 transition-all duration-500`}>
+
+          {/* Theme Toggle Button - Top Right */}
+          <button
+            onClick={toggleTheme}
+            className="fixed top-4 right-4 p-3 rounded-full glass hover:scale-110 transition-transform z-10"
+            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {isDark ? '☀️' : '🌙'}
+          </button>
+
+          {/* Main Card */}
+          <div className={`${isDark ? 'glass-dark' : 'glass'} rounded-3xl p-8 max-w-md w-full shadow-2xl`}>
+
+            {/* Avatar */}
+            <div className="flex justify-center mb-6">
+              <img
+                src={avatar}
+                alt={name}
+                className="w-48 h-48 rounded-full object-cover border-4 border-white/30 shadow-lg"
+              />
+            </div>
+
+            {/* Name and Role */}
+            <div className="text-center mb-6">
+              <h1 className={`text-3xl font-bold mb-2 ${isDark ? 'text-white' : 'text-gray-900'}`}>
+                {name}
+              </h1>
+              <p className={`text-lg ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
+                {role}
+              </p>
+            </div>
+
+            {/* Bio */}
+            <p className={`text-center mb-6 leading-relaxed ${isDark ? 'text-gray-300' : 'text-gray-800'}`}>
+              {bio}
+            </p>
+
+            {/* Skills */}
+            <div className="flex flex-wrap gap-3 justify-center mb-6">
+              {skills.map((skill, index) => (
+                <span
+                  key={index}
+                  className={`px-3 py-1 rounded-full text-sm font-medium ${isDark
+                      ? 'bg-white/10 text-white border border-white/10'
+                      : 'bg-white/50 text-gray-900 border border-white/30'
+                    }`}
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+            {/* Like and Connect Buttons */}
+            <div className="flex gap-3 mb-4">
+
+              {/* Like Button */}
+              <button
+                onClick={() => setIsLiked(!isLiked)}
+                className={`flex-1 py-3 rounded-xl font-semibold transition-all duration-400 hover:scale-105 active:scale-95 
+                  ${isLiked
+                    ? 'bg-pink-500 text-white shadow-lg shadow-pink-500/30'
+                    : 'bg-white/50 text-pink-600 hover:bg-pink-700'
+                  }`}
+              >
+                {isLiked ? '❤️ Liked' : '🩷 Like'}
+              </button>
+
+              {/* Connect Button */}
+              <button
+                onClick={toggleConnect}
+                className={`flex-1 py-3 rounded-xl font-semibold transition-all duration-400 hover:scale-105 active:scale-95 
+                  ${isConnected
+                    ? 'bg-green-500 text-white shadow-lg shadow-green-500/30'
+                    : 'bg-gray-900 text-white hover:bg-gray-700'
+                  }`}
+              >
+                {isConnected ? '✓ Connected' : 'Connect'}
+              </button>
+
+            </div>
+
+            {/* Social Links */}
+            <div className="flex justify-center gap-4">
+              {github && (
+                <a
+                  href={github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-3 rounded-full transition-transform hover:scale-110 ${isDark ? 'bg-white/10 text-white' : 'bg-white/50 text-gray-900'
+                    }`}
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                  </svg>
+                </a>
+              )}
+              {linkedin && (
+                <a
+                  href={linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-3 rounded-full transition-transform hover:scale-110 ${isDark ? 'bg-white/10 text-white' : 'bg-white/50 text-gray-900'
+                    }`}
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                  </svg>
+                </a>
+              )}
+              {codechef && (
+                <a
+                  href={codechef}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`p-3 rounded-full transition-transform hover:scale-110 ${isDark ? 'bg-white/10 text-white' : 'bg-white/50 text-gray-900'
+                    }`}
+                >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.257.004q-.554.014-1.1.095c-.54.054-1.08.325-1.675.595c-.757.324-1.515.649-2.218.703c-1.19.378-1.568.919-1.892 1.351c0 .054-.054.108-.054.108c-.433.865-.487 1.73-.325 2.595c.162.541.378 1.029.54 1.515c.38 1.028.758 2 .92 3.136c.163.325.324.757.432 1.19c.27.865.542 1.838 1.353 2.595l.006-.003l.048.057l.021-.01l-.02-.584c.648-.974 1.566-1.623 2.864-1.893c.52-.11 1.081-.15 1.663-.128a8.8 8.8 0 0 1 1.798.236c1.46.378 2.595 1.136 2.65 1.785q.04.532.032 1.036l-.007.193l.136.068a.64.64 0 0 0 .206-.19l.003-.003l.006-.008c.04-.054.075-.124.11-.194c.02-.037.038-.086.056-.129c.205-.462.362-1.153.538-1.963c.054-.27.11-.487.163-.703c.433-.973 1.027-1.838 1.622-2.65c.973-1.35 1.892-2.595 1.784-4.055c-1.784-3.461-4.272-4.002-5.57-4.272c-.216-.054-.323-.054-.485-.108c-1.338-.244-2.494-.396-3.605-.365M16.3 14.383a10 10 0 0 0-.032-.983c-.054-.703-1.19-1.46-2.704-1.838a9.5 9.5 0 0 0-1.744-.236a6.8 6.8 0 0 0-1.555.128c-1.244.27-2.216.92-2.811 1.892l.051 1.431c.667-.355 1.733-.874 3.14-1c.065-.005.136-.009.204-.009c.117-.013.266-.044.444-.044c1.607 0 3.268.534 4.877 1.648q.057-.412.07-.823l.045.023c.002-.063.014-.127.015-.19zM8.374 16.21l-.324.108c.162.217.27.38.378.433a.8.8 0 0 0 .379.108c.054 0 .161-.054.215-.054l.812-.27c.054 0 .108-.054.162-.054c.108 0 .162 0 .27.054l.271.27l.27-.054c-.108-.162-.27-.323-.378-.377s-.217-.11-.379-.11h-.108l-.866.325h-.161c-.109 0-.216-.054-.27-.054s-.163-.162-.271-.325m-2.596.541c-.27.162-.649.433-1.19.649s-.973.433-1.19.649q-.323.324-.323.649c0 .108.054.163.162.217.054.054.163.054.217.108a28 28 0 0 1 2.216 1.08c.109.054.217.163.272.217c.054.054.107.054.161.054c.109 0 .27-.053.378-.162q.162-.162.163-.325c0-.108-.055-.161-.163-.215c0 0-.433-.217-1.19-.541a12 12 0 0 1-1.188-.595c.162-.27.486-.487.973-.703c.54-.216.92-.487 1.081-.595.054-.054.054-.108.054-.162a.4.4 0 0 0-.108-.217a.42.42 0 0 0-.27-.108zm11.247 0a.4.4 0 0 0-.216.108c-.054.108-.109.163-.109.217v.054c.162.162.38.27.704.378c.27.054.54.163.811.217q.486.162.649.486v.055c0 .054-.109.162-.325.27c-.108.054-.325.217-.595.433c-.27.162-.433.323-.595.377c-.216.109-.378.217-.432.326c-.054.054-.054.107-.054.161c0 .108.054.108.108.216s.162.11.216.11s.108-.056.162-.056c.27-.162.65-.378 1.082-.757c.486-.378.865-.648 1.082-.81c.216-.108.323-.217.323-.38c0-.053 0-.161-.108-.215c-.378-.433-.918-.702-1.567-.919c-.108-.054-.27-.109-.595-.163c-.162-.054-.325-.108-.433-.108zm-2.974.81c-.27 0-.487.056-.649.218c-.216.162-.27.432-.216.757c0 .27.108.486.27.703s.379.325.595.325c.162 0 .27-.056.433-.11c.27-.162.379-.432.379-.918c0-.379-.109-.649-.271-.81a.9.9 0 0 0-.541-.164zm-4.488.055c-.27 0-.486.055-.648.217c-.217.162-.27.432-.216.757c0 .27.107.486.27.702s.378.326.594.326c.163 0 .271-.11.433-.11c.27-.162.378-.432.378-.918c0-.433-.108-.703-.27-.81a.9.9 0 0 0-.54-.164zm0 .65c.163 0 .271.108.271.27s-.163.27-.27.27c-.163 0-.27-.108-.27-.27s.107-.27.27-.27m4.38.054c.162 0 .271.107.271.27c0 .108-.109.27-.27.27c-.163 0-.27-.108-.27-.27s.107-.27.27-.27m-2.703 2.108l.162.324a1 1 0 0 0 .216.271c.054.054.163.162.27.162h.109c.108 0 .161-.054.215-.054s.164-.054.218-.108l.161-.162c.054-.054.108-.109.108-.163c.054-.054.054-.108.108-.162c0-.054.054-.108.054-.108c-.054.108-.162.216-.216.324c-.108.054-.161.163-.27.163c-.107.054-.216.054-.324.054s-.216 0-.27-.054c-.108 0-.163-.054-.217-.108l-.162-.163c-.054-.054-.108-.162-.162-.216m-.866 1.028c-1.136 0-1.838 1.514-3.46.162c-.432 2.65 2.758 2.866 4.11 1.73c.92-.81.648-1.946-.65-1.892m2.866 0c-1.297-.054-1.568 1.082-.648 1.893c1.351 1.135 4.54.918 4.108-1.731c-1.622 1.352-2.27-.162-3.46-.162"/>
+                </svg>
+                </a>
+              )}
+            </div>
+
+            {/* Footer Credit */}
+            <div className="mt-6 pt-6 border-t border-white/20 text-center">
+              <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-700'}`}>
+                Built with React 18 + Tailwind CSS · ApnoAI Task 2
+              </p>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // ============================================
+    // STUDENT: CUSTOMIZE YOUR DATA HERE
+    // ============================================
+    // Change the values below to make this card YOURS!
+    // These are called "props" — they pass data INTO the component.
+
+    ReactDOM.createRoot(document.getElementById('root')).render(
+      <ProfileCard
+        name="Prashant Vinod Patil"
+        role="Full-Stack Developer"
+        bio="Passionate about building beautiful, functional web applications. Currently exploring React and modern UI design patterns."
+        skills={["React", "TypeScript", "Node.js", "Tailwind CSS", "CPP", "JAVA"]}
+        avatar="./profile.jpeg"
+        github="https://github.com/prashantpatil2007"
+        linkedin="https://www.linkedin.com/in/prashant-vinod-patil/"
+        codechef="https://www.codechef.com/users/rashant0607"
+      />
+    );
+  </script>
+</body>
+
+</html>
